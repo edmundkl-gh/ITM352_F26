@@ -33,3 +33,15 @@ usage for that player without entering the Riot ID again.
 The program resolves the Riot ID to a PUUID, fetches recent match IDs and
 payloads, then prints the IDs and champion usage report. Each champion counts
 at most once per player board in each match.
+
+## Patch notes archive
+
+Run `python import_patch_notes.py` from this folder to check Riot's TFT Game
+Updates archive and add patch articles not already listed in `patchNotes.json`.
+The importer saves each article's version, date, title, and Riot source URL;
+it does not copy the full article text. Existing notes are preserved. The
+patch-notes page's version selector will include newly imported entries.
+
+Run the importer again whenever you want to check for more patches. Riot does
+not provide a dedicated patch-notes API, so this scraper may need updates if
+the website's page structure changes.

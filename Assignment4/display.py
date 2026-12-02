@@ -216,6 +216,24 @@ def create_app():
         with notes_path.open("r", encoding="utf-8") as file:
             patch_notes = json.load(file)
 
-        return render_template("patch_notes.html", patch_notes=patch_notes)
+        selected_version = request.args.get("version")
+        if selected_version:
+            selected_patch = next(
+                (
+                    patch
+                    for patch in patch_notes
+                    if patch.get("version") == selected_version
+                ),
+                None,
+            )
+        else:
+            selected_patch = patch_notes[0] if patch_notes else None
+
+        return render_template(
+            "patch_notes.html",
+            patch_notes=patch_notes,
+            selected_patch=selected_patch,
+            selected_version=selected_version,
+        )
 
     return app
