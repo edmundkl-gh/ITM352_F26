@@ -1,0 +1,14 @@
+<h1>Patch Notes</h1>
+<a href="{{ url_for('home') }}">Back to Home</a>
+
+{% for patch in patch_notes %}
+    <article>
+        <h2>Version {{ patch.version }} — {{ patch.title }}</h2>
+        <p>{{ patch.date }}</p>
+        <ul>
+            {% for note in patch.notes %}
+                <li>{{ note }}</li>
+            {% endfor %}
+        </ul>
+    </article>
+{% endfor %}

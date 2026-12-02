@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TFT Champion Usage</title>
+</head>
+<body>
+    <h1>TFT Champion Usage</h1>
+    <p>Champion usage across a player's recent matches.</p>
+    <a href="{{ url_for('home') }}">Back to match analysis</a>
+
+    {% if error %}
+        <p role="alert">{{ error }}</p>
+    {% endif %}
+
+    {% if usage %}
+        <h2>Usage for {{ form.game_name }}#{{ form.tag_line }}</h2>
+        <p>Across {{ matches_analyzed }} matches and {{ boards_analyzed }} player boards.</p>
+        <details>
+            <summary>Show match IDs</summary>
+            <ul>
+                {% for match_id in match_ids %}
+                    <li>{{ match_id }}</li>
+                {% endfor %}
+            </ul>
+        </details>
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">Champion ID</th>
+                    <th scope="col">Boards using</th>
+                    <th scope="col">Matches with champion</th>
+                    <th scope="col">Average boards per match</th>
+                    <th scope="col">Board usage rate</th>
+                    <th scope="col">Match usage rate</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for champion in usage %}
+                    <tr>
+                        <th scope="row">{{ champion.champion }}</th>
+                        <td>{{ champion.boards_using }}</td>
+                        <td>{{ champion.matches_using }}</td>
+                        <td>{{ champion.average_boards_per_match }}</td>
+                        <td>{{ champion.board_usage_percent }}%</td>
+                        <td>{{ champion.match_usage_percent }}%</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <p>
+            Board rate = boards with the champion / boards sampled.
+            Match rate = matches with the champion / matches sampled.
+        </p>
+    {% endif %}
+</body>
+</html>
